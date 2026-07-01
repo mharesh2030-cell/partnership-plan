@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة الشراكات والمسؤولية المجتمعية 2026 — وحدة الخدمات الاجتماعية الداعمة بجدة</title>
+<style>
+  :root{
+    --teal:#009A9A;
+    --teal-dark:#00706F;
+    --teal-darker:#004F4E;
+    --orange:#FF8F00;
+    --gold:#FFB500;
+    --green:#00BB6D;
+    --ink:#1B2A2A;
+    --grey:#5B6B6B;
+    --line:#DCE7E6;
+    --bg:#F4FAF9;
+    --card:#FFFFFF;
+    --danger:#D64545;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Tahoma","Segoe UI",Arial,sans-serif;
+    background:linear-gradient(180deg,#EAF6F5 0%, var(--bg) 260px);
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  /* ===================== PASSWORD GATE ===================== */
+  #gate{
+    position:fixed; inset:0; z-index:999;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(0,154,154,.18), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(255,143,0,.16), transparent 45%),
+      linear-gradient(160deg,#04302F 0%, #00504F 55%, #016F6D 100%);
+  }
+  .gate-card{
+    background:var(--card);
+    border-radius:18px;
+    width:min(380px,88vw);
+    padding:36px 30px 30px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,40,40,.35);
+    border-top:6px solid var(--gold);
+  }
+  .gate-card img{height:52px;margin-bottom:14px;}
+  .gate-card h1{font-size:17px;margin:0 0 4px;color:var(--teal-darker);}
+  .gate-card p.sub{font-size:12.5px;color:var(--grey);margin:0 0 22px;}
+  .pin-row{display:flex;gap:9px;justify-content:center;margin-bottom:16px;direction:ltr;}
+  .pin-row input{
+    width:42px;height:52px;text-align:center;font-size:22px;font-weight:700;
+    border:2px solid var(--line);border-radius:10px;color:var(--teal-darker);
+    outline:none; transition:.15s;
+  }
+  .pin-row input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,154,154,.15);}
+  .gate-card button{
+    width:100%;padding:12px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;
+    transition:.15s;
+  }
+  .gate-card button:hover{filter:brightness(1.07);}
+  #gate-error{color:var(--danger);font-size:12.5px;height:18px;margin-top:10px;font-weight:700;}
+
+  /* ===================== APP (hidden until unlocked) ===================== */
+  #app{display:none;}
+  #app.show{display:block;}
+
+  /* ===================== HEADER ===================== */
+  header.masthead{
+    background:linear-gradient(120deg, var(--teal-darker) 0%, var(--teal-dark) 55%, var(--teal) 100%);
+    color:#fff; position:relative; overflow:hidden;
+    padding:26px 5vw 30px;
+  }
+  header.masthead::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 92% -10%, rgba(255,181,0,.35), transparent 40%),
+      radial-gradient(circle at 6% 120%, rgba(0,187,109,.30), transparent 40%);
+    pointer-events:none;
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px; position:relative; z-index:1;
+  }
+  .brand-block{display:flex;align-items:center;gap:14px;}
+  .brand-block img{height:46px; background:#fff; border-radius:8px; padding:6px 10px;}
+  .brand-text{font-size:12px;line-height:1.65;opacity:.92;}
+  .lock-btn{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    color:#fff; font-size:12px; padding:7px 14px; border-radius:20px; cursor:pointer;
+  }
+  .lock-btn:hover{background:rgba(255,255,255,.24);}
+
+  .masthead-title{position:relative;z-index:1;text-align:center;margin-top:22px;}
+  .masthead-title h1{font-size:clamp(22px,3.4vw,34px);margin:0 0 6px;font-weight:800;letter-spacing:.2px;}
+  .masthead-title .tagline{font-size:14px;color:var(--gold);font-style:italic;font-weight:700;margin:0 0 16px;}
+  .author-line{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:"Segoe Print","Comic Sans MS","Brush Script MT",cursive;
+    font-size:19px; color:#FFE9AE; letter-spacing:.4px;
+    padding:7px 22px; border-top:1px solid rgba(255,229,150,.5); border-bottom:1px solid rgba(255,229,150,.5);
+  }
+  .author-line b{font-weight:800;color:#fff;}
+
+  /* ===================== LAYOUT ===================== */
+  main{max-width:1280px;margin:0 auto;padding:26px 5vw 70px;}
+  .section-card{
+    background:var(--card); border-radius:16px; border:1px solid var(--line);
+    box-shadow:0 6px 22px rgba(0,60,60,.06); margin-bottom:26px; overflow:hidden;
+  }
+  .section-head{
+    background:linear-gradient(90deg,var(--teal-darker),var(--teal-dark));
+    color:#fff; padding:13px 20px; font-size:16px; font-weight:800;
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
+  .section-head .hint{font-size:11.5px;font-weight:500;opacity:.85;}
+  .section-body{padding:20px;}
+
+  /* toolbar */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    border:none;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px; transition:.15s;
+  }
+  .btn-add{background:var(--teal);color:#fff;}
+  .btn-add:hover{background:var(--teal-dark);}
+  .btn-reset{background:#fff;color:var(--grey);border:1px solid var(--line);}
+  .btn-reset:hover{border-color:var(--danger);color:var(--danger);}
+  .btn-save-note{font-size:11.5px;color:var(--grey);}
+
+  /* table */
+  .table-wrap{overflow-x:auto;}
+  table.plan{border-collapse:collapse;width:100%;min-width:920px;font-size:13px;}
+  table.plan th, table.plan td{border:1px solid var(--line);padding:8px 9px;text-align:center;vertical-align:middle;}
+  table.plan thead th{background:var(--teal-darker);color:#fff;font-size:12.5px;font-weight:700;position:sticky;top:0;}
+  table.plan td.name-cell{
+    text-align:right; font-weight:800; font-size:13.5px; color:#fff; min-width:120px;
+  }
+  table.plan td.desc-cell{text-align:right;font-size:11.5px;color:var(--grey);max-width:230px;min-width:170px;}
+  .period-head{position:relative;min-width:88px;}
+  .period-head input.period-label{
+    width:100%;background:transparent;border:none;color:#fff;text-align:center;
+    font-size:12px;font-weight:700;outline:none;border-bottom:1px dashed rgba(255,255,255,.5);padding:2px 0;
+  }
+  .period-remove{
+    position:absolute; top:-6px; left:-6px; width:18px;height:18px;border-radius:50%;
+    background:var(--danger); color:#fff; border:2px solid #fff; font-size:11px; line-height:1;
+    cursor:pointer; display:flex;align-items:center;justify-content:center; font-weight:900;
+  }
+  input.target-input{
+    width:56px; text-align:center; border:1px solid var(--line); border-radius:6px;
+    padding:5px 2px; font-size:13px; font-weight:700; color:var(--teal-darker);
+  }
+  input.target-input:focus{outline:2px solid var(--teal); border-color:var(--teal);}
+  input.exec-input{
+    width:56px; text-align:center; border:1px solid var(--line); border-radius:6px;
+    padding:5px 2px; font-size:13px; font-weight:700; color:var(--orange);background:#FFF7E8;
+  }
+  td.total-cell{font-weight:800;color:var(--teal-darker);background:#F1FAF9;}
+  tr.totals-row td{background:var(--teal-darker); color:#fff; font-weight:800;}
+  tr.totals-row .stars{color:var(--gold);}
+  tr.totals-row .stars .off{color:rgba(255,255,255,.30);}
+  tr.totals-row .status-pill{filter:brightness(1.05);}
+  .stars{color:var(--gold); font-size:14px; letter-spacing:1px;}
+  .stars .off{color:#E4E4E4;}
+  .status-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;}
+  .status-good{background:#DFF6EA;color:#0F8C4F;}
+  .status-mid{background:#FFF1D6;color:#B67300;}
+  .status-bad{background:#FCE3E3;color:#C23A3A;}
+  .status-none{background:#EEF1F1;color:#7A8888;}
+
+  /* KPI cards */
+  .kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px;}
+  .kpi-card{
+    background:linear-gradient(160deg,#fff,#F3FBFA); border:1px solid var(--line); border-top:4px solid var(--teal);
+    border-radius:12px; padding:16px 10px; text-align:center;
+  }
+  .kpi-card .val{font-size:24px;font-weight:900;color:var(--teal-darker);}
+  .kpi-card .lbl{font-size:11.5px;color:var(--grey);margin-top:5px;font-weight:700;}
+  .kpi-card.c-orange{border-top-color:var(--orange);}
+  .kpi-card.c-gold{border-top-color:var(--gold);}
+  .kpi-card.c-green{border-top-color:var(--green);}
+
+  footer.foot{text-align:center;padding:20px;font-size:11.5px;color:var(--grey);}
+  footer.foot b{color:var(--teal-darker);}
+
+  @media (max-width:680px){
+    .masthead-title h1{font-size:20px;}
+    .author-line{font-size:15px;padding:6px 14px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PASSWORD GATE ============ -->
+<div id="gate">
+  <div class="gate-card">
+    <img src="data:image/png;base64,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" alt="شعار وزارة الموارد البشرية والتنمية الاجتماعية">
+    <h1>خطة الشراكات والمسؤولية المجتمعية 2026</h1>
+    <p class="sub">الرجاء إدخال رمز الدخول للمتابعة</p>
+    <div class="pin-row">
+      <input maxlength="1" inputmode="numeric" class="pin-digit" data-i="0">
+      <input maxlength="1" inputmode="numeric" class="pin-digit" data-i="1">
+      <input maxlength="1" inputmode="numeric" class="pin-digit" data-i="2">
+      <input maxlength="1" inputmode="numeric" class="pin-digit" data-i="3">
+    </div>
+    <button id="unlockBtn">دخول</button>
+    <div id="gate-error"></div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="brand-block">
+        <img src="data:image/png;base64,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" alt="شعار وزارة الموارد البشرية والتنمية الاجتماعية">
+        <div class="brand-text">
+          المملكة العربية السعودية<br>
+          وزارة الموارد البشرية والتنمية الاجتماعية<br>
+          وحدة الخدمات الاجتماعية الداعمة بجدة
+        </div>
+      </div>
+      <button class="lock-btn" id="lockBtn">🔒 قفل الصفحة</button>
+    </div>
+    <div class="masthead-title">
+      <h1>خطة الشراكات والمسؤولية المجتمعية لعام 2026</h1>
+      <p class="tagline">« بناء شراكات فاعلة .. لمجتمع مستدام »</p>
+      <div class="author-line">✎ إعداد الخطة: <b>أ. نسرين أبو طه</b></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: PLAN TABLE -->
+    <section class="section-card">
+      <div class="section-head">
+        <span>1. خطة المبادرات والشراكات المجتمعية — لوحة تحكم تفاعلية</span>
+        <span class="hint">عدّل الأرقام المستهدفة مباشرة، وأضف أو احذف فترات زمنية حسب الحاجة</span>
+      </div>
+      <div class="section-body">
+        <div class="toolbar" style="margin-bottom:14px;">
+          <button class="btn btn-add" id="addPeriodBtn">＋ إضافة فترة / ربع جديد</button>
+          <button class="btn btn-reset" id="resetBtn">↺ إعادة الضبط للوضع الافتراضي</button>
+          <span class="btn-save-note" id="saveNote"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="plan" id="planTable">
+            <thead>
+              <tr id="headRow"></tr>
+            </thead>
+            <tbody id="bodyRows"></tbody>
+            <tfoot>
+              <tr class="totals-row" id="totalsRow"></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: KPIs -->
+    <section class="section-card">
+      <div class="section-head"><span>2. مؤشرات الأداء الرئيسية</span></div>
+      <div class="section-body">
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    خطة الشراكات والمسؤولية المجتمعية 2026 — وحدة الخدمات الاجتماعية الداعمة بجدة &nbsp;|&nbsp; إعداد: <b>أ. نسرين أبو طه</b>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PASSCODE = "8946";
+  var STORAGE_KEY = "shiraka_plan_state_2026_v1";
+
+  var DEFAULT_STATE = {
+    periods: [
+      {id:"p1", label:"الربع الأول"},
+      {id:"p2", label:"الربع الثاني"},
+      {id:"p3", label:"الربع الثالث"},
+      {id:"p4", label:"الربع الرابع"}
+    ],
+    initiatives: [
+      {
+        id:"i1", name:"قادرون", color:"var(--teal)",
+        desc:"دمج الأشخاص ذوي الإعاقة في سوق العمل عبر التأهيل المهني والمواءمة الوظيفية والتوظيف المستدام.",
+        targets:{p1:3,p2:3,p3:3,p4:3}, executed:0
+      },
+      {
+        id:"i2", name:"طموح", color:"var(--orange)",
+        desc:"التأهيل والتمكين الشامل لذوي الإعاقة عبر برامج تجمع بين المهارات المهنية والحياتية والثقافية.",
+        targets:{p1:2,p2:3,p3:3,p4:2}, executed:0
+      },
+      {
+        id:"i3", name:"إرادة وحياة", color:"var(--gold)",
+        desc:"تعزيز المشاركة المجتمعية لذوي الإعاقة عبر الأنشطة الرياضية والثقافية.",
+        targets:{p1:2,p2:2,p3:2,p4:2}, executed:0
+      },
+      {
+        id:"i4", name:"يداً بيد", color:"var(--green)",
+        desc:"تأهيل وتمكين مرافقي وأسر الأشخاص ذوي الإعاقة عبر برامج تدريبية وإرشادية متخصصة.",
+        targets:{p1:2,p2:3,p3:3,p4:2}, executed:0
+      }
+    ]
+  };
+
+  var state = null;
+
+  function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && parsed.periods && parsed.initiatives){ return parsed; }
+      }
+    }catch(e){ console.warn("تعذر تحميل البيانات المحفوظة", e); }
+    return deepClone(DEFAULT_STATE);
+  }
+
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      flashSaveNote("✓ تم الحفظ تلقائياً");
+    }catch(e){
+      flashSaveNote("تعذر الحفظ محلياً");
+    }
+  }
+
+  var saveNoteTimer = null;
+  function flashSaveNote(msg){
+    var el = document.getElementById("saveNote");
+    if(!el) return;
+    el.textContent = msg;
+    clearTimeout(saveNoteTimer);
+    saveNoteTimer = setTimeout(function(){ el.textContent = ""; }, 1800);
+  }
+
+  /* ---------------- PASSWORD GATE ---------------- */
+  function initGate(){
+    var digits = Array.prototype.slice.call(document.querySelectorAll(".pin-digit"));
+    var errorEl = document.getElementById("gate-error");
+
+    digits.forEach(function(inp, idx){
+      inp.addEventListener("input", function(){
+        inp.value = inp.value.replace(/[^0-9]/g, "").slice(0,1);
+        if(inp.value && idx < digits.length - 1){ digits[idx+1].focus(); }
+      });
+      inp.addEventListener("keydown", function(e){
+        if(e.key === "Backspace" && !inp.value && idx > 0){ digits[idx-1].focus(); }
+        if(e.key === "Enter"){ tryUnlock(); }
+      });
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
+
+    function tryUnlock(){
+      var code = digits.map(function(d){ return d.value; }).join("");
+      if(code === PASSCODE){
+        document.getElementById("gate").style.display = "none";
+        var app = document.getElementById("app");
+        app.classList.add("show");
+        try{ sessionStorage.setItem("shiraka_unlocked","1"); }catch(e){}
+        boot();
+      } else {
+        errorEl.textContent = "رمز الدخول غير صحيح، حاول مرة أخرى";
+        digits.forEach(function(d){ d.value=""; });
+        digits[0].focus();
+      }
+    }
+
+    try{
+      if(sessionStorage.getItem("shiraka_unlocked") === "1"){
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("app").classList.add("show");
+        boot();
+        return;
+      }
+    }catch(e){}
+    digits[0].focus();
+  }
+
+  document.getElementById("lockBtn").addEventListener("click", function(){
+    try{ sessionStorage.removeItem("shiraka_unlocked"); }catch(e){}
+    location.reload();
+  });
+
+  /* ---------------- RENDER ---------------- */
+  function computeRowTotal(init){
+    var sum = 0;
+    state.periods.forEach(function(p){ sum += Number(init.targets[p.id]) || 0; });
+    return sum;
+  }
+  function computeColTotal(periodId){
+    var sum = 0;
+    state.initiatives.forEach(function(init){ sum += Number(init.targets[periodId]) || 0; });
+    return sum;
+  }
+  function computeGrandTotal(){
+    var sum = 0;
+    state.initiatives.forEach(function(init){ sum += computeRowTotal(init); });
+    return sum;
+  }
+  function computeExecTotal(){
+    var sum = 0;
+    state.initiatives.forEach(function(init){ sum += Number(init.executed) || 0; });
+    return sum;
+  }
+
+  function starsHTML(pct){
+    var n = Math.round(pct * 5);
+    if(n < 0) n = 0; if(n > 5) n = 5;
+    var html = '<span class="stars">';
+    for(var i=0;i<5;i++){ html += (i < n) ? "★" : '<span class="off">★</span>'; }
+    html += '</span>';
+    return html;
+  }
+
+  function statusPill(executed, target){
+    if(!executed || executed === 0){
+      return '<span class="status-pill status-none">لم يبدأ</span>';
+    }
+    var pct = target > 0 ? executed/target : 0;
+    if(pct >= 0.8) return '<span class="status-pill status-good">مسار جيد</span>';
+    if(pct >= 0.5) return '<span class="status-pill status-mid">متوسط</span>';
+    return '<span class="status-pill status-bad">متأخر</span>';
+  }
+
+  function render(){
+    renderHead();
+    renderBody();
+    renderTotals();
+    renderKPIs();
+    saveState();
+  }
+
+  function renderHead(){
+    var tr = document.getElementById("headRow");
+    var html = '<th style="min-width:130px;">المبادرة</th><th style="min-width:190px;">الوصف</th>';
+    state.periods.forEach(function(p){
+      html += '<th class="period-head">'
+            +   (state.periods.length > 1 ? '<span class="period-remove" data-remove="'+p.id+'" title="حذف هذه الفترة">×</span>' : '')
+            +   '<input class="period-label" data-period="'+p.id+'" value="'+escapeAttr(p.label)+'">'
+            + '</th>';
+    });
+    html += '<th style="min-width:80px;">الإجمالي المستهدف</th>';
+    html += '<th style="min-width:70px;">المنفذ الفعلي</th>';
+    html += '<th style="min-width:70px;">نسبة الإنجاز</th>';
+    html += '<th style="min-width:90px;">الحالة</th>';
+    html += '<th style="min-width:90px;">التقييم</th>';
+    tr.innerHTML = html;
+
+    tr.querySelectorAll("[data-remove]").forEach(function(btn){
+      btn.addEventListener("click", function(){ removePeriod(btn.getAttribute("data-remove")); });
+    });
+    tr.querySelectorAll(".period-label").forEach(function(inp){
+      inp.addEventListener("change", function(){
+        updatePeriodLabel(inp.getAttribute("data-period"), inp.value);
+      });
+    });
+  }
+
+  function renderBody(){
+    var tbody = document.getElementById("bodyRows");
+    var html = "";
+    state.initiatives.forEach(function(init){
+      var total = computeRowTotal(init);
+      var pct = total > 0 ? (Number(init.executed)||0)/total : 0;
+      html += '<tr>';
+      html += '<td class="name-cell" style="background:'+init.color+';">'+escapeHTML(init.name)+'</td>';
+      html += '<td class="desc-cell">'+escapeHTML(init.desc)+'</td>';
+      state.periods.forEach(function(p){
+        var val = init.targets[p.id] != null ? init.targets[p.id] : 0;
+        html += '<td><input type="number" min="0" class="target-input" data-init="'+init.id+'" data-period="'+p.id+'" value="'+val+'"></td>';
+      });
+      html += '<td class="total-cell">'+total+'</td>';
+      html += '<td><input type="number" min="0" class="exec-input" data-exec="'+init.id+'" value="'+(Number(init.executed)||0)+'"></td>';
+      html += '<td class="total-cell">'+Math.round(pct*100)+'%</td>';
+      html += '<td>'+statusPill(Number(init.executed)||0, total)+'</td>';
+      html += '<td>'+starsHTML(pct)+'</td>';
+      html += '</tr>';
+    });
+    tbody.innerHTML = html;
+
+    tbody.querySelectorAll(".target-input").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        updateTarget(inp.getAttribute("data-init"), inp.getAttribute("data-period"), inp.value);
+      });
+    });
+    tbody.querySelectorAll(".exec-input").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        updateExecuted(inp.getAttribute("data-exec"), inp.value);
+      });
+    });
+  }
+
+  function renderTotals(){
+    var tr = document.getElementById("totalsRow");
+    var grand = computeGrandTotal();
+    var execTotal = computeExecTotal();
+    var pct = grand > 0 ? execTotal/grand : 0;
+    var html = '<td style="text-align:right;">الإجمـالي</td><td></td>';
+    state.periods.forEach(function(p){
+      html += '<td>'+computeColTotal(p.id)+'</td>';
+    });
+    html += '<td>'+grand+'</td>';
+    html += '<td>'+execTotal+'</td>';
+    html += '<td>'+Math.round(pct*100)+'%</td>';
+    html += '<td>'+statusPill(execTotal, grand)+'</td>';
+    html += '<td>'+starsHTML(pct)+'</td>';
+    tr.innerHTML = html;
+  }
+
+  function renderKPIs(){
+    var grand = computeGrandTotal();
+    var execTotal = computeExecTotal();
+    var pct = grand > 0 ? Math.round((execTotal/grand)*100) : 0;
+    var grid = document.getElementById("kpiGrid");
+    var cards = [
+      ["إجمالي الشراكات المستهدفة", grand, ""],
+      ["إجمالي الشراكات المنفذة", execTotal, "c-orange"],
+      ["نسبة الإنجاز السنوية", pct + "%", "c-gold"],
+      ["عدد المبادرات", state.initiatives.length, "c-green"],
+      ["عدد الفترات الزمنية المعتمدة", state.periods.length, ""]
+    ];
+    grid.innerHTML = cards.map(function(c){
+      return '<div class="kpi-card '+(c[2]||"")+'"><div class="val">'+c[1]+'</div><div class="lbl">'+c[0]+'</div></div>';
+    }).join("");
+  }
+
+  /* ---------------- ACTIONS ---------------- */
+  function updateTarget(initId, periodId, value){
+    var init = state.initiatives.find(function(i){ return i.id === initId; });
+    if(!init) return;
+    var n = Math.max(0, parseInt(value,10) || 0);
+    init.targets[periodId] = n;
+    renderBody(); renderTotals(); renderKPIs(); saveState();
+  }
+
+  function updateExecuted(initId, value){
+    var init = state.initiatives.find(function(i){ return i.id === initId; });
+    if(!init) return;
+    var n = Math.max(0, parseInt(value,10) || 0);
+    init.executed = n;
+    renderBody(); renderTotals(); renderKPIs(); saveState();
+  }
+
+  function updatePeriodLabel(periodId, label){
+    var p = state.periods.find(function(p){ return p.id === periodId; });
+    if(!p) return;
+    p.label = label.trim() || p.label;
+    saveState();
+  }
+
+  function addPeriod(){
+    var n = state.periods.length + 1;
+    var id = "p" + Date.now();
+    state.periods.push({id:id, label:"فترة " + n});
+    state.initiatives.forEach(function(init){ init.targets[id] = 0; });
+    render();
+  }
+
+  function removePeriod(periodId){
+    if(state.periods.length <= 1){
+      alert("لا يمكن حذف آخر فترة زمنية متبقية.");
+      return;
+    }
+    if(!confirm("هل أنت متأكد من حذف هذه الفترة؟ سيتم حذف الأرقام المدخلة لها.")) return;
+    state.periods = state.periods.filter(function(p){ return p.id !== periodId; });
+    state.initiatives.forEach(function(init){ delete init.targets[periodId]; });
+    render();
+  }
+
+  function resetToDefault(){
+    if(!confirm("سيتم إعادة ضبط جميع الأرقام والفترات إلى الإعدادات الافتراضية. هل تريد المتابعة؟")) return;
+    state = deepClone(DEFAULT_STATE);
+    render();
+  }
+
+  function escapeHTML(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function escapeAttr(s){ return escapeHTML(s); }
+
+  /* ---------------- BOOT ---------------- */
+  function boot(){
+    state = loadState();
+    document.getElementById("addPeriodBtn").addEventListener("click", addPeriod);
+    document.getElementById("resetBtn").addEventListener("click", resetToDefault);
+    render();
+  }
+
+  initGate();
+})();
+
+</script>
+</body>
+</html>
